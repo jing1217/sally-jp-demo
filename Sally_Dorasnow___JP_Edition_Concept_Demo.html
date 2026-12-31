@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sally Dorasnow — JP Edition Concept Demo</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #0c0a10;
+      --surface: rgba(24, 19, 34, 0.88);
+      --surface-2: rgba(38, 29, 54, 0.78);
+      --text: #f7f2ff;
+      --muted: #b7a9cf;
+      --border: rgba(255, 110, 180, 0.25);
+      --pink: #ff5ca8;
+      --pink-soft: rgba(255, 92, 168, 0.16);
+      --cyan: #5ce1e6;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="light"] {
+      --bg: #fdf6fa;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-2: rgba(252, 236, 246, 0.92);
+      --text: #1c1326;
+      --muted: #655678;
+      --border: rgba(224, 67, 143, 0.24);
+      --pink: #e43b8c;
+      --pink-soft: rgba(228, 59, 140, 0.12);
+      --cyan: #0b9ea6;
+      --shadow: 0 14px 32px rgba(96, 32, 74, 0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 92, 168, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(92, 225, 230, 0.16), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.14), transparent 40%),
+        var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .theme-surface {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .theme-surface-2 {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .theme-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--pink);
+    }
+
+    .theme-btn-active {
+      background: linear-gradient(135deg, #ff5ca8 0%, #b835ff 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(255, 92, 168, 0.35);
+    }
+
+    .text-pink-accent {
+      color: var(--pink);
+    }
+
+    .text-muted-custom {
+      color: var(--muted);
+    }
+
+    .tier-pick {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 1px var(--pink), var(--shadow);
+    }
+
+    .badge-pink {
+      background: var(--pink-soft);
+      color: var(--pink);
+      border: 1px solid var(--border);
+    }
+
+    /* Clean CSS neon gradient placeholders (no external images) */
+    .grad-photobook-1 {
+      background: linear-gradient(135deg, #ff5ca8 0%, #7b2cbf 100%);
+    }
+    .grad-photobook-2 {
+      background: linear-gradient(135deg, #3a86ff 0%, #ff5ca8 100%);
+    }
+    .grad-fashion-1 {
+      background: linear-gradient(135deg, #ff9f1c 0%, #ff5ca8 100%);
+    }
+    .grad-fashion-2 {
+      background: linear-gradient(135deg, #06d6a0 0%, #118ab2 100%);
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-animate {
+      animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Gallery Card & Lightbox Enhancements */
+    .grad-gallery-1 {
+      background: linear-gradient(135deg, #ff5ca8 0%, #8338ec 100%);
+    }
+    .grad-gallery-2 {
+      background: linear-gradient(135deg, #3a86ff 0%, #ff006e 100%);
+    }
+    .grad-gallery-3 {
+      background: linear-gradient(135deg, #fb5607 0%, #ff006e 100%);
+    }
+    .grad-gallery-4 {
+      background: linear-gradient(135deg, #06d6a0 0%, #118ab2 100%);
+    }
+    .grad-gallery-5 {
+      background: linear-gradient(135deg, #ffbe0b 0%, #ff006e 100%);
+    }
+    .grad-gallery-6 {
+      background: linear-gradient(135deg, #7209b7 0%, #4cc9f0 100%);
+    }
+
+    .gallery-img-wrap img {
+      transition: transform 0.35s ease;
+    }
+    .gallery-card:hover .gallery-img-wrap img {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen">
+  <!-- 1. Sticky Topbar -->
+  <header class="theme-surface sticky top-0 z-30 border-x-0 border-t-0 rounded-none">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-purple-600 text-xs font-black text-white shadow-lg">
+          SD
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-sm font-extrabold tracking-tight sm:text-base">Sally Dorasnow</span>
+          <span class="badge-pink rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase">
+            JP EDITION CONCEPT
+          </span>
+        </div>
+      </div>
+
+      <!-- Working Toggle Buttons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="langBtn"
+          type="button"
+          class="theme-btn rounded-xl px-3 py-1.5 text-xs font-bold"
+          aria-label="Toggle JP / ZH language"
+        >
+          JP / ZH
+        </button>
+        <button
+          id="currBtn"
+          type="button"
+          class="theme-btn rounded-xl px-3 py-1.5 text-xs font-bold"
+          aria-label="Toggle USD / JPY currency"
+        >
+          USD / JPY
+        </button>
+        <button
+          id="themeBtn"
+          type="button"
+          class="theme-btn rounded-xl px-3 py-1.5 text-xs font-bold"
+          aria-label="Toggle Light / Dark theme"
+        >
+          Light / Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-12 px-4 pb-20 pt-7 sm:px-6 sm:pt-10">
+    <!-- 2. Hero Section -->
+    <section class="theme-surface relative overflow-hidden rounded-3xl p-6 sm:p-10">
+      <div class="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-pink-500/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-20 -left-16 h-60 w-60 rounded-full bg-cyan-400/15 blur-3xl"></div>
+
+      <div class="relative z-10 space-y-4">
+        <span class="badge-pink inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold" id="heroTag">
+          Concept Mockup · Zero Pirated Assets
+        </span>
+        <h1 class="text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl" id="heroTitle">
+          日本向けファン導線 &amp; Fantia 運用プロトタイプ
+        </h1>
+        <p class="text-muted-custom max-w-3xl text-sm leading-relaxed sm:text-base" id="heroDesc">
+          iamdorasnow.com の黒×ネオンピンク世界観をベースに、グッズ通貨切り替え・Fantia 6プラン比較・更新再開＆DL通知テンプレートを1画面で試せる提案デモです。
+        </p>
+        <div class="flex flex-wrap gap-2.5 pt-1 text-xs font-semibold">
+          <span class="theme-surface-2 rounded-full px-3 py-1.5" id="meta1">対応: デザイン + JP SNS/Web管理</span>
+          <span class="theme-surface-2 rounded-full px-3 py-1.5" id="meta2">対策: プレビュー制限 &amp; 外部転載注意喚起</span>
+          <span class="theme-surface-2 rounded-full px-3 py-1.5" id="meta3">換算レート: 1 USD = 155 JPY</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Shop & Photobook Section -->
+    <section id="shop-section">
+      <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-pink-accent text-[11px] font-bold uppercase tracking-widest">iamdorasnow.com Style</p>
+          <h2 class="mt-0.5 text-xl font-extrabold sm:text-2xl" id="shopHeading">ショップ &amp; フォトブック導線</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="shopFilters">
+          <button type="button" data-cat="all" class="theme-btn theme-btn-active rounded-xl px-3.5 py-2 text-xs font-bold">All</button>
+          <button type="button" data-cat="photobook" class="theme-btn rounded-xl px-3.5 py-2 text-xs font-bold">Photobook</button>
+          <button type="button" data-cat="fashion" class="theme-btn rounded-xl px-3.5 py-2 text-xs font-bold">Fashion</button>
+        </div>
+      </div>
+
+      <div id="shopGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 3.5. Cosplay Gallery Section (New) -->
+    <section id="gallery-section">
+      <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-pink-accent text-[11px] font-bold uppercase tracking-widest">Local Preview · Watermark Concept</p>
+          <h2 class="mt-0.5 text-xl font-extrabold sm:text-2xl" id="galleryHeading">作品・写真プレビュー（ローカル差替対応）</h2>
+          <p class="text-muted-custom mt-1 text-xs" id="gallerySub">
+            各カードの「画像を差替」からお手元の公開カバー画像を選ぶと、サーバーへ送信せずこのブラウザ上だけで即プレビューできます。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="galleryFilters">
+          <button type="button" data-gcat="all" class="theme-btn theme-btn-active rounded-xl px-3.5 py-2 text-xs font-bold">All</button>
+          <button type="button" data-gcat="anime" class="theme-btn rounded-xl px-3.5 py-2 text-xs font-bold">Anime</button>
+          <button type="button" data-gcat="game" class="theme-btn rounded-xl px-3.5 py-2 text-xs font-bold">Game</button>
+          <button type="button" data-gcat="photobook" class="theme-btn rounded-xl px-3.5 py-2 text-xs font-bold">Photobook</button>
+        </div>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 4. Fantia 6-Tier Restructuring Grid -->
+    <section id="fantia-section">
+      <div class="mb-5">
+        <p class="text-pink-accent text-[11px] font-bold uppercase tracking-widest">Fantia Japan Operations</p>
+        <h2 class="mt-0.5 text-xl font-extrabold sm:text-2xl" id="fantiaHeading">Fantia 6プラン整理（比較UI案）</h2>
+      </div>
+
+      <div id="fantiaGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 5. Operations SOP & Anti-leak Section -->
+    <section id="sop-section">
+      <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-pink-accent text-[11px] font-bold uppercase tracking-widest">Templates &amp; Protection</p>
+          <h2 class="mt-0.5 text-xl font-extrabold sm:text-2xl" id="sopHeading">更新再開・配信リマインド・転載対策 SOP</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="sopFilters">
+          <button type="button" data-sop="all" class="theme-btn theme-btn-active rounded-xl px-3.5 py-2 text-xs font-bold">All</button>
+          <button type="button" data-sop="comeback" class="theme-btn rounded-xl px-3.5 py-2 text-xs font-bold">復帰告知</button>
+          <button type="button" data-sop="delivery" class="theme-btn rounded-xl px-3.5 py-2 text-xs font-bold">DL案内</button>
+          <button type="button" data-sop="anti" class="theme-btn rounded-xl px-3.5 py-2 text-xs font-bold">防外流</button>
+        </div>
+      </div>
+
+      <div id="sopGrid" class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="border-t border-[var(--border)] px-4 py-8 text-center">
+    <p class="text-muted-custom mx-auto max-w-3xl text-xs leading-relaxed sm:text-sm" id="footerNote">
+      Concept / Wireframe only — 応募用サンプルのため外部リーク画像・無断転載素材は使用していません。
+    </p>
+  </footer>
+
+  <!-- Detail / Bilingual Copy Modal -->
+  <div
+    id="modalBackdrop"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="theme-surface modal-animate relative w-full max-w-lg rounded-3xl p-6">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="modalTitle" class="text-lg font-extrabold"></h3>
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="theme-btn flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+          aria-label="Close modal"
+        >
+          ✕
+        </button>
+      </div>
+      <div
+        id="modalBody"
+        class="theme-surface-2 mt-4 max-h-[60vh] overflow-y-auto whitespace-pre-wrap rounded-2xl p-4 text-sm leading-relaxed"
+      ></div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button
+          id="copyModalBtn"
+          type="button"
+          class="theme-btn theme-btn-active rounded-xl px-5 py-2.5 text-xs font-bold"
+        >
+          コピー / 复制
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal Viewer for Cosplay Gallery -->
+  <div
+    id="lightboxBackdrop"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="theme-surface modal-animate relative flex w-full max-w-2xl flex-col overflow-hidden rounded-3xl">
+      <div class="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
+        <div>
+          <span id="lightboxCat" class="badge-pink rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"></span>
+          <h3 id="lightboxTitle" class="mt-1 text-base font-extrabold sm:text-lg"></h3>
+        </div>
+        <button
+          id="closeLightboxBtn"
+          type="button"
+          class="theme-btn flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+          aria-label="Close lightbox"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="relative flex max-h-[65vh] min-h-[260px] items-center justify-center overflow-hidden bg-black/40 p-4">
+        <div id="lightboxMedia" class="flex h-full w-full items-center justify-center"></div>
+        <!-- Concept watermark overlay -->
+        <span class="pointer-events-none absolute bottom-4 right-5 rounded-md bg-black/50 px-2.5 py-1 text-[10px] font-bold tracking-widest text-white/80 backdrop-blur-sm">
+          CONCEPT PREVIEW · @lifeofsallydorasnow
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5">
+        <p id="lightboxCaption" class="text-muted-custom text-xs sm:text-sm"></p>
+        <button
+          id="lightboxUploadBtn"
+          type="button"
+          class="theme-btn theme-btn-active rounded-xl px-4 py-2 text-xs font-bold"
+        >
+          📷 画像を差替 / 替换图片
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden shared file input for local gallery image preview -->
+  <input id="galleryFileInput" type="file" accept="image/*" class="hidden" />
+
+  <script>
+    // Global app state
+    const state = {
+      lang: 'jp',
+      currency: 'usd',
+      theme: 'dark',
+      cat: 'all',
+      gcat: 'all',
+      sop: 'all',
+      activeUploadId: null,
+    };
+
+    const FX_RATE = 155; // 1 USD = 155 JPY
+
+    // Shop & Photobook data
+    const shopItems = [
+      {
+        id: 1,
+        cat: 'photobook',
+        usd: 40,
+        grad: 'grad-photobook-1',
+        emoji: '📸',
+        jpName: 'My Mofu GF Photobook',
+        zhName: 'My Mofu GF Photobook',
+        jpDesc: 'JP向け購入導線＆特典プレビュー枠',
+        zhDesc: '日区购买导流与特典预览槽位',
+      },
+      {
+        id: 2,
+        cat: 'photobook',
+        usd: 45,
+        grad: 'grad-photobook-2',
+        emoji: '✨',
+        jpName: 'Sally Spicy Diary',
+        zhName: 'Sally Spicy Diary',
+        jpDesc: '限定セット案内＋年齢確認バナー案',
+        zhDesc: '限定套装说明与分龄提示横幅案',
+      },
+      {
+        id: 3,
+        cat: 'fashion',
+        usd: 30,
+        grad: 'grad-fashion-1',
+        emoji: '👕',
+        jpName: '2025 Fan T (Black)',
+        zhName: '2025 Fan T (Black)',
+        jpDesc: 'サイズ表・送料目安をJP表記で整理',
+        zhDesc: '尺码表与运费区间日文对照整理',
+      },
+      {
+        id: 4,
+        cat: 'fashion',
+        usd: 35,
+        grad: 'grad-fashion-2',
+        emoji: '👘',
+        jpName: 'Sally Dorasnow Haori',
+        zhName: 'Sally Dorasnow Haori',
+        jpDesc: 'イベント受取／通販導線の比較カード',
+        zhDesc: '展会自提与网购导流对比卡片',
+      },
+    ];
+
+    // Cosplay Gallery data (supports local objectURL swapping)
+    const galleryItems = [
+      {
+        id: 1,
+        cat: 'anime',
+        grad: 'grad-gallery-1',
+        emoji: '🌙',
+        previewUrl: null,
+        jpTitle: 'Anime Heroine Concept A',
+        zhTitle: '动漫角色概念预览 A',
+        jpMeta: '2026 Spring · 24P 予定',
+        zhMeta: '2026 春季 · 预计 24P',
+        jpDesc: 'SNS公開用トリミング＋透かし入りの表紙サンプル枠。',
+        zhDesc: '用于社媒公开宣传的裁切 + 水印封面占位槽位。',
+      },
+      {
+        id: 2,
+        cat: 'game',
+        grad: 'grad-gallery-2',
+        emoji: '🎮',
+        previewUrl: null,
+        jpTitle: 'Game Character Concept B',
+        zhTitle: '游戏角色概念预览 B',
+        jpMeta: 'FPS / RPG 連動企画',
+        zhMeta: 'FPS / RPG 联动企划',
+        jpDesc: '配信サムネイルやX固定ポスト向けの横長／正方形兼用枠。',
+        zhDesc: '适用于直播封面或 X 置顶帖的视觉比例演示枠。',
+      },
+      {
+        id: 3,
+        cat: 'photobook',
+        grad: 'grad-gallery-3',
+        emoji: '📖',
+        previewUrl: null,
+        jpTitle: 'Photobook Cover Mockup C',
+        zhTitle: '写真集封面概念 C',
+        jpMeta: '物理本・DL版 告知',
+        zhMeta: '实体本 / 数字版预告',
+        jpDesc: 'iamdorasnow.com 商城と Fantia 限定特典の導線連携枠。',
+        zhDesc: '打通主站商城与 Fantia 限定特典的宣传视觉槽位。',
+      },
+      {
+        id: 4,
+        cat: 'anime',
+        grad: 'grad-gallery-4',
+        emoji: '🌸',
+        previewUrl: null,
+        jpTitle: 'Anime Maid / Sweet Theme D',
+        zhTitle: '动漫甜系主题概念 D',
+        jpMeta: 'JP向け投票企画候補',
+        zhMeta: '日区粉丝投票企划候选',
+        jpDesc: 'IGストーリー質問箱と連動して次月テーマを選ぶデモ枠。',
+        zhDesc: '配合 IG 快拍问答箱发起下月拍摄主题投票的展示位。',
+      },
+      {
+        id: 5,
+        cat: 'game',
+        grad: 'grad-gallery-5',
+        emoji: '⚡',
+        previewUrl: null,
+        jpTitle: 'Action Game Set E',
+        zhTitle: '动作游戏主题概念 E',
+        jpMeta: 'Fantia SET B/C 想定',
+        zhMeta: '对应 Fantia SET B/C',
+        jpDesc: '高解像度サンプルは会員限定に寄せ、外部転載を抑止する構成。',
+        zhDesc: '高清原图仅限会员可见，降低外流风险的展示分层思路。',
+      },
+      {
+        id: 6,
+        cat: 'photobook',
+        grad: 'grad-gallery-6',
+        emoji: '✨',
+        previewUrl: null,
+        jpTitle: 'Limited Edition Poster F',
+        zhTitle: '限定海报概念预览 F',
+        jpMeta: 'イベント受取・通販',
+        zhMeta: '展会自提 / 线上通贩',
+        jpDesc: '台湾・日本・マレーシアのイベント告知バナー兼用枠。',
+        zhDesc: '可用于线下展会预告及周边上新的跨地区海报槽位。',
+      },
+    ];
+
+    // Fantia 6-tier restructuring comparison data
+    const fantiaTiers = [
+      {
+        name: '無料プラン',
+        jpy: 0,
+        rec: false,
+        jp: '入口・告知専用。過去ダイジェストを案内。',
+        zh: '引流与公告档位，承接基础预告。',
+      },
+      {
+        name: '試食セット',
+        jpy: 300,
+        rec: false,
+        jp: 'お試し写真4枚＋壁紙1枚。離脱防止枠。',
+        zh: '低门槛试水档，降低首月订阅顾虑。',
+      },
+      {
+        name: 'SET A / B / C',
+        jpy: 3000,
+        rec: true,
+        jp: '主力比較表。枚数・DL日・上位特典を統一。',
+        zh: '主力对比区，统一张数、发放日与升级权益。',
+      },
+      {
+        name: 'T80 特別',
+        jpy: 9000,
+        rec: false,
+        jp: '最上位プラン。発送スケジュール明記で満足度UP。',
+        zh: '高客单档位，明确发货节奏减少催更。',
+      },
+    ];
+
+    // Operations SOP & Anti-leak templates
+    const sopItems = [
+      {
+        cat: 'comeback',
+        jpTitle: '更新再開アナウンス',
+        zhTitle: '断更召回公告',
+        jpText:
+          'お待たせしました！制作・調整を進めていたJP向け企画を順次再開します。今月はスケジュールを固定してお届けします。',
+        zhText:
+          '久等啦！此前调整中的日区企划将逐步恢复，本月起固定更新节奏并提前预告。',
+      },
+      {
+        cat: 'delivery',
+        jpTitle: '毎月30日 DLリマインド',
+        zhTitle: '每月 30 日发放提醒',
+        jpText:
+          '【ご案内】対象プランのDL特典は毎月30日にメッセージで順次お送りします。未着時は期限内にサポート窓口へご連絡ください。',
+        zhText:
+          '【通知】对应档位 DL 特典将于每月 30 日按顺序私信发放，逾期或漏发请走指定核对流程。',
+      },
+      {
+        cat: 'anti',
+        jpTitle: '無断転載・外部対策メモ',
+        zhTitle: '防外流与正版转化备注',
+        jpText:
+          'SNS公開用はトリミング＋透かしを徹底し、購入特典は限定メイキングやイベント連動など「正規ルート価値」へ寄せる運用案。',
+        zhText:
+          '社媒公开图统一裁切与水印，把高价值放在限定花絮、实体周边与互动权益上。',
+      },
+    ];
+
+    function formatPrice(usd) {
+      if (state.currency === 'usd') {
+        return `$${usd.toFixed(2)}`;
+      }
+      return `¥${Math.round(usd * FX_RATE).toLocaleString()} (目安)`;
+    }
+
+    function openModal(title, body) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    let currentLightboxId = null;
+
+    function openLightbox(id) {
+      const item = galleryItems.find((x) => x.id === id);
+      if (!item) return;
+      currentLightboxId = id;
+      const isJp = state.lang === 'jp';
+      document.getElementById('lightboxCat').textContent = item.cat.toUpperCase();
+      document.getElementById('lightboxTitle').textContent = isJp ? item.jpTitle : item.zhTitle;
+      document.getElementById('lightboxCaption').textContent = `${isJp ? item.jpMeta : item.zhMeta} — ${isJp ? item.jpDesc : item.zhDesc}`;
+
+      const media = document.getElementById('lightboxMedia');
+      if (item.previewUrl) {
+        media.innerHTML = `<img src="${item.previewUrl}" alt="${isJp ? item.jpTitle : item.zhTitle}" class="max-h-[58vh] w-auto rounded-2xl object-contain shadow-2xl" />`;
+      } else {
+        media.innerHTML = `
+          <div class="${item.grad} flex h-64 w-full max-w-md flex-col items-center justify-center rounded-2xl p-6 text-center text-white shadow-xl">
+            <span class="text-5xl drop-shadow">${item.emoji}</span>
+            <p class="mt-3 text-sm font-bold">${isJp ? item.jpTitle : item.zhTitle}</p>
+            <p class="mt-1 text-xs text-white/80">${isJp ? '「画像を差替」でローカル画像をテスト表示できます' : '点击“替换图片”即可在本地预览你的公开封面图'}</p>
+          </div>
+        `;
+      }
+
+      const backdrop = document.getElementById('lightboxBackdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const backdrop = document.getElementById('lightboxBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+      currentLightboxId = null;
+    }
+
+    function triggerLocalUpload(id) {
+      state.activeUploadId = id;
+      const input = document.getElementById('galleryFileInput');
+      input.value = '';
+      input.click();
+    }
+
+    // Reliable copy helper (uses execCommand fallback for iFrame environments)
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Ignore copy error silently
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function render() {
+      const isJp = state.lang === 'jp';
+      document.documentElement.lang = isJp ? 'ja' : 'zh-CN';
+
+      // Hero & Section Headers
+      document.getElementById('heroTitle').textContent = isJp
+        ? '日本向けファン導線 & Fantia 運用プロトタイプ'
+        : '日区粉丝导流 & Fantia 运营交互原型';
+      document.getElementById('heroDesc').textContent = isJp
+        ? 'iamdorasnow.com の黒×ネオンピンク世界観をベースに、グッズ通貨切り替え・Fantia 6プラン比較・更新再開＆DL通知テンプレートを1画面で試せる提案デモです。'
+        : '以 iamdorasnow.com 黑粉霓虹风格为基础，把币种切换、Fantia 方案整理与断更召回/防外流 SOP 放进可点开体验的原型里。';
+      document.getElementById('meta1').textContent = isJp
+        ? '対応: デザイン + JP SNS/Web管理'
+        : '目标: 视觉设计 + 日区社媒/网页管理';
+      document.getElementById('meta2').textContent = isJp
+        ? '対策: プレビュー制限 & 外部転載注意喚起'
+        : '策略: 预览限制 & 外部搬运提醒';
+      document.getElementById('meta3').textContent = isJp
+        ? '換算レート: 1 USD = 155 JPY'
+        : '汇率参考: 1 USD = 155 JPY';
+      document.getElementById('shopHeading').textContent = isJp
+        ? 'ショップ & フォトブック導線'
+        : '商城 & 写真集导流区';
+      document.getElementById('galleryHeading').textContent = isJp
+        ? '作品・写真プレビュー（ローカル差替対応）'
+        : '作品与写真预览（支持本地换图）';
+      document.getElementById('gallerySub').textContent = isJp
+        ? '各カードの「画像を差替」からお手元の公開カバー画像を選ぶと、サーバーへ送信せずこのブラウザ上だけで即プレビューできます。'
+        : '点击卡片上的“替换图片”选择你本地的公开封面图，不会上传服务器，仅在当前浏览器实时预览效果。';
+      document.getElementById('fantiaHeading').textContent = isJp
+        ? 'Fantia 6プラン整理（比較UI案）'
+        : 'Fantia 6 档权益整理（对比案）';
+      document.getElementById('sopHeading').textContent = isJp
+        ? '更新再開・配信リマインド・転載対策 SOP'
+        : '断更召回・发放提醒・防外流 SOP';
+      document.getElementById('footerNote').textContent = isJp
+        ? 'Concept / Wireframe only — 応募用サンプルのため外部リーク画像・無断転載素材は使用していません。'
+        : 'Concept / Wireframe only — 仅为应聘演示概念提案，未使用任何外流或未授权图片素材。';
+
+      // Render Shop Grid
+      const shopGrid = document.getElementById('shopGrid');
+      const filteredShop = shopItems.filter((item) => state.cat === 'all' || item.cat === state.cat);
+      shopGrid.innerHTML = filteredShop
+        .map(
+          (item) => `
+          <article class="theme-surface flex flex-col justify-between rounded-2xl p-4">
+            <div>
+              <div class="${item.grad} mb-3 flex h-28 items-end justify-between rounded-xl p-3 text-white shadow-inner">
+                <span class="rounded-md bg-black/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
+                  ${item.cat}
+                </span>
+                <span class="text-2xl drop-shadow">${item.emoji}</span>
+              </div>
+              <h3 class="text-sm font-extrabold sm:text-base">${isJp ? item.jpName : item.zhName}</h3>
+              <p class="text-muted-custom mt-1 text-xs leading-relaxed">${isJp ? item.jpDesc : item.zhDesc}</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3">
+              <span class="text-pink-accent text-base font-extrabold">${formatPrice(item.usd)}</span>
+              <button
+                type="button"
+                data-shop-id="${item.id}"
+                class="theme-btn rounded-xl px-3 py-1.5 text-xs font-bold"
+              >
+                ${isJp ? '詳細を見る' : '查看详情'}
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      shopGrid.querySelectorAll('[data-shop-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = shopItems.find((x) => x.id === Number(btn.getAttribute('data-shop-id')));
+          if (!item) return;
+          const title = isJp ? item.jpName : item.zhName;
+          const body = `${formatPrice(item.usd)}\n\n[JP]\n${item.jpDesc}\n\n[ZH]\n${item.zhDesc}`;
+          openModal(title, body);
+        });
+      });
+
+      // Render Cosplay Gallery Grid
+      const galleryGrid = document.getElementById('galleryGrid');
+      const filteredGallery = galleryItems.filter((item) => state.gcat === 'all' || item.cat === state.gcat);
+      galleryGrid.innerHTML = filteredGallery
+        .map(
+          (item) => `
+          <article class="gallery-card theme-surface flex flex-col overflow-hidden rounded-2xl">
+            <div
+              class="gallery-img-wrap relative h-52 cursor-pointer overflow-hidden"
+              data-lightbox-id="${item.id}"
+            >
+              ${
+                item.previewUrl
+                  ? `<img src="${item.previewUrl}" alt="${isJp ? item.jpTitle : item.zhTitle}" class="h-full w-full object-cover" />`
+                  : `<div class="${item.grad} flex h-full w-full flex-col items-center justify-center p-4 text-white">
+                      <span class="text-4xl drop-shadow">${item.emoji}</span>
+                      <span class="mt-2 rounded-full bg-black/25 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
+                        ${isJp ? 'クリックで拡大' : '点击放大预览'}
+                      </span>
+                    </div>`
+              }
+              <span class="absolute left-3 top-3 rounded-md bg-black/45 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+                ${item.cat}
+              </span>
+              <span class="pointer-events-none absolute bottom-2 right-2 rounded bg-black/40 px-1.5 py-0.5 text-[9px] font-bold tracking-widest text-white/80">
+                CONCEPT
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col justify-between p-4">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-extrabold sm:text-base">${isJp ? item.jpTitle : item.zhTitle}</h3>
+                </div>
+                <p class="text-pink-accent mt-0.5 text-[11px] font-bold">${isJp ? item.jpMeta : item.zhMeta}</p>
+                <p class="text-muted-custom mt-1.5 text-xs leading-relaxed">${isJp ? item.jpDesc : item.zhDesc}</p>
+              </div>
+              <div class="mt-4 flex items-center gap-2 border-t border-[var(--border)] pt-3">
+                <button
+                  type="button"
+                  data-lightbox-btn="${item.id}"
+                  class="theme-btn flex-1 rounded-xl py-2 text-xs font-bold"
+                >
+                  🔍 ${isJp ? '拡大プレビュー' : '放大查看'}
+                </button>
+                <button
+                  type="button"
+                  data-upload-id="${item.id}"
+                  class="theme-btn theme-btn-active rounded-xl px-3 py-2 text-xs font-bold"
+                >
+                  📷 ${isJp ? '画像を差替' : '替换图片'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      galleryGrid.querySelectorAll('[data-lightbox-id], [data-lightbox-btn]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const id = Number(el.getAttribute('data-lightbox-id') || el.getAttribute('data-lightbox-btn'));
+          openLightbox(id);
+        });
+      });
+
+      galleryGrid.querySelectorAll('[data-upload-id]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          triggerLocalUpload(Number(btn.getAttribute('data-upload-id')));
+        });
+      });
+
+      // Render Fantia Grid
+      const fantiaGrid = document.getElementById('fantiaGrid');
+      fantiaGrid.innerHTML = fantiaTiers
+        .map(
+          (tier) => `
+          <article class="theme-surface flex flex-col justify-between rounded-2xl p-5 ${tier.rec ? 'tier-pick' : ''}">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-extrabold">${tier.name}</h3>
+                ${
+                  tier.rec
+                    ? '<span class="badge-pink rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase">PICK</span>'
+                    : ''
+                }
+              </div>
+              <div class="text-pink-accent mt-2 text-2xl font-extrabold">¥${tier.jpy.toLocaleString()}<span class="text-muted-custom text-xs font-medium">/月</span></div>
+              <p class="text-muted-custom mt-2 text-xs leading-relaxed">${isJp ? tier.jp : tier.zh}</p>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      // Render SOP Grid
+      const sopGrid = document.getElementById('sopGrid');
+      const filteredSop = sopItems.filter((s) => state.sop === 'all' || s.cat === state.sop);
+      sopGrid.innerHTML = filteredSop
+        .map(
+          (sop, idx) => `
+          <article class="theme-surface flex flex-col justify-between rounded-2xl p-5">
+            <div>
+              <h3 class="text-sm font-extrabold sm:text-base">${isJp ? sop.jpTitle : sop.zhTitle}</h3>
+              <div class="theme-surface-2 mt-3 whitespace-pre-wrap rounded-xl p-3 text-xs leading-relaxed">
+                ${isJp ? sop.jpText : sop.zhText}
+              </div>
+            </div>
+            <button
+              type="button"
+              data-sop-cat="${sop.cat}"
+              class="theme-btn mt-4 w-full rounded-xl py-2 text-xs font-bold"
+            >
+              ${isJp ? '対訳を開く / コピー' : '对照预览 / 复制'}
+            </button>
+          </article>
+        `
+        )
+        .join('');
+
+      sopGrid.querySelectorAll('[data-sop-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sop = sopItems.find((x) => x.cat === btn.getAttribute('data-sop-cat'));
+          if (!sop) return;
+          const title = isJp ? sop.jpTitle : sop.zhTitle;
+          const body = `[JP]\n${sop.jpText}\n\n[ZH 审核对照]\n${sop.zhText}`;
+          openModal(title, body);
+        });
+      });
+
+      // Update toggle button highlights
+      document.getElementById('langBtn').textContent = state.lang === 'jp' ? '🌐 JP 日本語' : '🌐 ZH 中文对照';
+      document.getElementById('currBtn').textContent = state.currency === 'usd' ? '💱 USD ($)' : '💱 JPY (¥)';
+      document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '🌙 Dark' : '☀️ Light';
+    }
+
+    // Event bindings
+    document.getElementById('langBtn').addEventListener('click', () => {
+      state.lang = state.lang === 'jp' ? 'zh' : 'jp';
+      render();
+    });
+
+    document.getElementById('currBtn').addEventListener('click', () => {
+      state.currency = state.currency === 'usd' ? 'jpy' : 'usd';
+      render();
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = state.theme;
+      render();
+    });
+
+    document.querySelectorAll('#shopFilters button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#shopFilters button').forEach((b) => b.classList.remove('theme-btn-active'));
+        btn.classList.add('theme-btn-active');
+        state.cat = btn.getAttribute('data-cat');
+        render();
+      });
+    });
+
+    document.querySelectorAll('#galleryFilters button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#galleryFilters button').forEach((b) => b.classList.remove('theme-btn-active'));
+        btn.classList.add('theme-btn-active');
+        state.gcat = btn.getAttribute('data-gcat');
+        render();
+      });
+    });
+
+    document.getElementById('galleryFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || state.activeUploadId == null) return;
+      const item = galleryItems.find((x) => x.id === state.activeUploadId);
+      if (!item) return;
+
+      // Revoke previous objectURL to avoid memory leaks
+      if (item.previewUrl) {
+        try {
+          URL.revokeObjectURL(item.previewUrl);
+        } catch (err) {
+          // Ignore revoke error
+        }
+      }
+
+      item.previewUrl = URL.createObjectURL(file);
+      render();
+      if (currentLightboxId === item.id) {
+        openLightbox(item.id);
+      }
+    });
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'lightboxBackdrop') closeLightbox();
+    });
+    document.getElementById('lightboxUploadBtn').addEventListener('click', () => {
+      if (currentLightboxId != null) {
+        triggerLocalUpload(currentLightboxId);
+      }
+    });
+
+    document.querySelectorAll('#sopFilters button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#sopFilters button').forEach((b) => b.classList.remove('theme-btn-active'));
+        btn.classList.add('theme-btn-active');
+        state.sop = btn.getAttribute('data-sop');
+        render();
+      });
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    document.getElementById('copyModalBtn').addEventListener('click', () => {
+      const text = document.getElementById('modalBody').textContent;
+      copyTextToClipboard(text);
+      const btn = document.getElementById('copyModalBtn');
+      const original = btn.textContent;
+      btn.textContent = '✅ 已复制 / コピー済';
+      setTimeout(() => {
+        btn.textContent = original;
+      }, 1500);
+    });
+
+    window.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>
